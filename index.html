@@ -4,9 +4,44 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>front</title>
+    <link rel="stylesheet" href="/vendor/easyui/themes/default/easyui.css" />
+    <link rel="stylesheet" href="/vendor/easyui/themes/icon.css" />
+    <link rel="stylesheet" href="/vendor/ztree/css/zTreeStyle/zTreeStyle.css" />
+    <link rel="stylesheet" href="/src/style.css" />
   </head>
   <body>
-    <div id="app"></div>
+    <main id="app">
+      <div class = "toolbar">
+        <!-- 操作区 -->
+        <button type="button">新增</button>       
+        <button type="button" id="editBtn">修改</button>
+        <button type="button">删除</button>
+        <button type="button">绑定菜单</button>
+      </div>
+      <!-- 展示区 -->
+      <div class = "list-area">
+        <table id="roleGrid"></table>
+      </div>
+    </main>
+    <div id="editRoleDialog">
+      <p>
+        <label for="editRoleTitle">角色名称</label>
+        <input id="editRoleTitle" type="text">
+      </p>
+      <p>
+        <span>状态</span>
+        <label><input type="radio" name="roleStatus" value="0">启用</label>
+        <label><input type="radio" name="roleStatus" value="1">禁用</label>
+      </p>
+      <p>
+        <label for="roleDescribe">角色描述</label>
+        <textarea id="roleDescribe" rows="3"></textarea>
+      </p>
+    </div>
+    <script src="/vendor/jquery/jquery.min.js"></script>
+    <script src="/vendor/easyui/jquery.easyui.min.js"></script>
+    <script src="/vendor/easyui/locale/easyui-lang-zh_CN.js"></script>
+    <script src="/vendor/ztree/js/jquery.ztree.all.min.js"></script>
     <script type="module" src="/src/main.js"></script>
   </body>
 </html>

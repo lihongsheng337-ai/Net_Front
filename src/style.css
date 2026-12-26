@@ -156,17 +156,7 @@ code {
   }
 }
 
-#app {
-  width: 1126px;
-  max-width: 100%;
-  margin: 0 auto;
-  text-align: center;
-  border-inline: 1px solid var(--border);
-  min-height: 100svh;
-  display: flex;
-  flex-direction: column;
-  box-sizing: border-box;
-}
+
 
 #center {
   display: flex;
@@ -294,3 +284,20 @@ code {
     border-right-color: var(--border);
   }
 }
+
+#app {
+  max-width: 920px;
+  margin: 16px;
+  border: 1px solid #999;
+}
+.toolbar {
+  padding: 8px 12px;
+  border-bottom: 1px solid #999;
+  display: flex; /*横向排成一行*/
+  gap: 12px;
+}
+.list-area {
+  min-height: 280px;
+  padding: 8px 12px;
+}
+
