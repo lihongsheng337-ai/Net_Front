@@ -67,3 +67,44 @@ panel.on('click', 'input[name="roleChoice"]', function () {
   const role = rows[index];
   console.log('选中的角色 ID', role.RoleId);
 });
+
+
+const pageNodes = [
+    {
+        id: 'root',
+        name: '实训原型',
+        open: true,
+        children: [
+            {id: 'menu',name: '菜单管理'},
+            {id: 'role',name: '角色管理'}
+        ]
+    }
+];
+
+function showPage(node){
+    $('#currentPageTitle').text(node.name);
+
+    $('#app').prop('hidden',node.id !== 'role');
+    $('#menuPage').prop('hidden',node.id !== 'menu');
+
+    if(node.id === 'role'){
+        roleGrid.datagrid('resize');
+    }
+}
+
+const pageTree = $.fn.zTree.init($('#pageNav'), {
+  view: {
+    selectedMulti: false
+  },
+  callback: {
+    onClick: function (event, treeId, node) {
+      showPage(node);
+    }
+  }
+}, pageNodes);
+
+pageTree.selectNode(pageTree.getNodeByParam('id','role'));
+
+
+
+

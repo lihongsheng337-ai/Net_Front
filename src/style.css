@@ -301,3 +301,20 @@ code {
   padding: 8px 12px;
 }
 
+.page-layout {
+  display: flex;
+  min-height: 100vh;
+}
+  
+.page-sidebar {
+  flex: 0 0 240px;
+  box-sizing: border-box;
+  padding: 20px 12px;
+  background: #f2f2f2;
+  border-right: 1px solid #999;
+}
+
+.page-content {
+  flex: 1;
+  min-width: 0;
+}

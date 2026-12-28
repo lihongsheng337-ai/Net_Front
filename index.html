@@ -10,19 +10,34 @@
     <link rel="stylesheet" href="/src/style.css" />
   </head>
   <body>
-    <main id="app">
-      <div class = "toolbar">
-        <!-- 操作区 -->
-        <button type="button">新增</button>       
-        <button type="button" id="editBtn">修改</button>
-        <button type="button">删除</button>
-        <button type="button">绑定菜单</button>
-      </div>
-      <!-- 展示区 -->
-      <div class = "list-area">
-        <table id="roleGrid"></table>
-      </div>
-    </main>
+    
+    <div class="page-layout">
+        <nav>
+        <div class="pages-label">PAGES</div>
+        <div id="currentPageTitle">角色管理</div>
+        <ul id="pageNav" class="ztree"></ul>
+        </nav>
+
+        <div class="page-content">
+          <main id="app">
+            <div class="toolbar">
+              <button type="button">新增</button>
+              <button type="button" id="editBtn">修改</button>
+              <button type="button">删除</button>
+              <button type="button">绑定菜单</button>
+            </div>
+
+            <div class="list-area">
+              <table id="roleGrid"></table>
+            </div>
+          </main>
+
+          <section id="menuPage" hidden>
+            <h2>菜单管理</h2>
+          </section>
+        </div>
+    </div>
+
     <div id="editRoleDialog">
       <p>
         <label for="editRoleTitle">角色名称</label>
@@ -38,6 +53,7 @@
         <textarea id="roleDescribe" rows="3"></textarea>
       </p>
     </div>
+    
     <script src="/vendor/jquery/jquery.min.js"></script>
     <script src="/vendor/easyui/jquery.easyui.min.js"></script>
     <script src="/vendor/easyui/locale/easyui-lang-zh_CN.js"></script>
