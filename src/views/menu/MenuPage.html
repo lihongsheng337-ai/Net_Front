@@ -1,14 +1,39 @@
-<div class="menu-panel">
-  <div class="menu-toolbar">
+<div class="menu-page-content">
+  <div id="menuToolbar">
     <button type="button" id="addMenuBtn" class="easyui-linkbutton"
             data-options="iconCls:'icon-add'">新增</button>
     <button type="button" id="editMenuBtn" class="easyui-linkbutton"
             data-options="iconCls:'icon-edit'">修改</button>
     <button type="button" id="deleteMenuBtn" class="easyui-linkbutton"
             data-options="iconCls:'icon-remove'">删除</button>
+    <button type="button" id="searchMenuBtn" class="easyui-linkbutton"
+            data-options="iconCls:'icon-search'">查询</button>
   </div>
 
-  <div class="menu-list">
-    <table id="menuGrid"></table>
-  </div>
+  <table id="menuGrid" class="easyui-treegrid"
+         data-options="title:'菜单管理', toolbar:'#menuToolbar',
+                       idField:'MenuId', treeField:'MenuTitle',
+                       fitColumns:true, singleSelect:true, height:500,
+                       pagination:true, pageSize:10, pageList:[10,20,50]">
+    <thead>
+      <tr>
+
+
+        <th data-options="field:'MenuTitle',width:180,
+          formatter:function(value){return $('<span>').text(value || '').html();}">菜单名称</th>
+
+        <th data-options="field:'MenuType',width:90,
+          formatter:function(value){return String(value).trim() === '1' ? '菜单' : '按钮';}">菜单类型</th>
+
+        <th data-options="field:'MenuUrl',width:180,
+          formatter:function(value){return $('<span>').text(value || '').html();}">功能路径</th>
+
+        <th data-options="field:'MenuDisabled',width:90,
+          formatter:function(value){return String(value).trim() === '1' ? '禁用' : '启用';}">状态</th>
+
+        <th data-options="field:'MenuDescribe',width:180,
+          formatter:function(value){return $('<span>').text(value || '').html();}">菜单描述</th>
+      </tr>
+    </thead>
+  </table>
 </div>

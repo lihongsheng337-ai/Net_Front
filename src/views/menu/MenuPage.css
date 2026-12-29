@@ -1,48 +1,4 @@
-.menu-panel {
+.menu-page-content {
   max-width: 920px;
-  min-height: 500px;
   margin: 16px;
-  border: 1px solid #999;
-  background: #fff;
-  color: #222;
-  font-size: 14px;
-}
-
-.menu-toolbar {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 12px;
-  padding: 6px 12px;
-  border-bottom: 1px solid #999;
-}
-
-.menu-toolbar button {
-  min-width: 80px;
-  padding: 5px 12px;
-  border: 0;
-  border-radius: 5px;
-  background: #087da6;
-  color: #fff;
-  cursor: pointer;
-}
-
-.menu-list {
-  padding: 4px 6px;
-  overflow-x: auto;
-}
-
-.menu-table {
-  width: 100%;
-  border-collapse: collapse;
-}
-
-.menu-table th,
-.menu-table td {
-  padding: 6px 8px;
-  border: 1px solid #999;
-  text-align: center;
-}
-
-.menu-select-column {
-  width: 32px;
 }

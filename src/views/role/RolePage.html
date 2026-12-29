@@ -1,26 +1,44 @@
-<div class="role-layout">
-  <section class="role-list-panel">
-    <div class="toolbar">
-      <button type="button" id="addBtn" class="easyui-linkbutton"
-              data-options="iconCls:'icon-add'">新增</button>
-      <button type="button" id="editBtn" class="easyui-linkbutton"
-              data-options="iconCls:'icon-edit'">修改</button>
-      <button type="button" id="deleteBtn" class="easyui-linkbutton"
-              data-options="iconCls:'icon-remove'">删除</button>
-      <button type="button" id="bindMenuBtn" class="easyui-linkbutton"
-              data-options="iconCls:'icon-ok',disabled:true">绑定菜单</button>
-    </div>
+<div class="role-page-content">
+  <div id="roleToolbar">
+    <button type="button" id="addRoleBtn" class="easyui-linkbutton"
+            data-options="iconCls:'icon-add'">新增</button>
+    <button type="button" id="editRoleBtn" class="easyui-linkbutton"
+            data-options="iconCls:'icon-edit'">修改</button>
+    <button type="button" id="deleteRoleBtn" class="easyui-linkbutton"
+            data-options="iconCls:'icon-remove'">删除</button>
+    <button type="button" id="bindRoleMenuBtn" class="easyui-linkbutton"
+            data-options="iconCls:'icon-ok'">绑定菜单</button>
+    <button type="button" id="searchRoleBtn" class="easyui-linkbutton"
+            data-options="iconCls:'icon-search'">查询</button>        
+  </div>
 
-    <div class="list-area">
-      <table id="roleGrid"></table>
-    </div>
-  </section>
+  <div class="role-layout">
+    <section class="role-list-panel">
+      <table id="roleGrid" class="easyui-datagrid"
+             data-options="title:'角色管理', toolbar:'#roleToolbar',
+                           idField:'RoleId', fitColumns:true, singleSelect:true,
+                           height:420, pagination:true, pageSize:5, pageList:[5,10,20]">
+        <thead>
+          <tr>
+            <th data-options="field:'RoleTitle',width:150,
+              formatter:function(value){return $('<span>').text(value || '').html();}">角色名称</th>
 
-  <section class="role-menu-panel">
-    <h2>菜单选择</h2>
-    <div class="role-menu-content">
-      <p id="roleMenuStatus" role="status"></p>
-      <ul id="roleMenuTree" class="ztree"></ul>
-    </div>
-  </section>
+            <th data-options="field:'RoleDisabled',width:90,
+              formatter:function(value){return String(value).trim() === '1' ? '禁用' : '启用';}">角色状态</th>
+
+            <th data-options="field:'RoleDescribe',width:220,
+              formatter:function(value){return $('<span>').text(value || '').html();}">角色描述</th>
+          </tr>
+        </thead>
+      </table>
+    </section>
+
+    <section class="role-menu-panel">
+      <h2 class="role-panel-title">菜单选择</h2>
+      <div class="role-menu-content">
+        <p id="roleMenuStatus" role="status"></p>
+        <ul id="roleMenuTree" class="ztree"></ul>
+      </div>
+    </section>
+  </div>
 </div>

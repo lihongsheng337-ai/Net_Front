@@ -1,0 +1,23 @@
+<div id="roleDialog" class="easyui-dialog" data-options="width:420,closed:true,modal:true">
+  <form class="easyui-form" style="padding:16px">
+
+    <p><input class="easyui-textbox" name="RoleTitle"
+              data-options="label:'角色名称',required:true,width:340"></p>
+
+    <p>
+      <select class="easyui-combobox" name="RoleDisabled"
+              data-options="label:'角色状态',required:true,editable:false,panelHeight:'auto',width:340">
+        <option value="0">启用</option>
+        <option value="1">禁用</option>
+      </select>
+    </p>
+
+    <p><input class="easyui-textbox" name="RoleDescribe"
+              data-options="label:'角色描述',multiline:true,width:340,height:80"></p>
+
+    <p style="text-align:right">
+      <button type="button" id="saveRoleBtn" class="easyui-linkbutton"
+              data-options="iconCls:'icon-save'">保存</button>
+    </p>
+  </form>
+</div>

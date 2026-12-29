@@ -1,35 +1,35 @@
-<div id="menuDialog">
-  <form style="padding: 12px">
+<div id="menuDialog" class="easyui-dialog" data-options="width:420,closed:true,modal:true"> 
+  <!-- modal:true  弹窗点击时背后会出现一层遮罩 -->
+  <form class="easyui-form" style="padding:16px">
+
+    <p><input class="easyui-textbox" name="MenuTitle"
+              data-options="label:'菜单名称',required:true,width:340"></p>
+
+    <p><input class="easyui-textbox" name="ParentTitle"
+              data-options="label:'上级菜单',readonly:true,width:340"></p>
+
     <p>
-      <label>菜单标题 <input name="MenuTitle" type="text" required></label>
+
+      <select class="easyui-combobox" name="MenuType"
+              data-options="label:'菜单类型',required:true,editable:false,panelHeight:'auto',width:340">
+        <option value="1">菜单</option>
+        <option value="0">按钮</option>
+      </select>
     </p>
+    <p><input class="easyui-textbox" name="MenuUrl"
+              data-options="label:'功能路径',width:340"></p>
     <p>
-      <label>上级菜单 <select name="MenuFatherId"></select></label>
+      <select class="easyui-combobox" name="MenuDisabled"
+              data-options="label:'状态',editable:false,panelHeight:'auto',width:340">
+        <option value="0">启用</option>
+        <option value="1">禁用</option>
+      </select>
     </p>
-    <p>
-      <label>菜单类型
-        <select name="MenuType">
-          <option value="1">菜单</option>
-          <option value="0">按钮</option>
-        </select>
-      </label>
+    <p><input class="easyui-textbox" name="MenuDescribe"
+              data-options="label:'菜单描述',multiline:true,width:340,height:65"></p>
+    <p style="text-align:right">
+      <button type="button" id="saveMenuBtn" class="easyui-linkbutton"
+              data-options="iconCls:'icon-save'">保存</button>
     </p>
-    <p>
-      <label>功能路径 <input name="MenuUrl" type="text"></label>
-    </p>
-    <p>
-      <label>状态
-        <select name="MenuDisabled">
-          <option value="0">启用</option>
-          <option value="1">禁用</option>
-        </select>
-      </label>
-    </p>
-    <p>
-      <label>菜单描述 <textarea name="MenuDescribe" rows="3"></textarea></label>
-    </p>
-    <div class="menu-toolbar" style="justify-content: flex-end">
-      <button type="submit">保存</button>
-    </div>
   </form>
 </div>
