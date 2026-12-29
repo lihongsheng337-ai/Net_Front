@@ -246,6 +246,16 @@ export function initRolePage(page) {
 
     try {
       result = await bindRoleMenus(roleId, menus);
+
+      if (result?.Success !== true) {
+        $.messager.alert(
+          '提示',
+          result?.Message ?? result?.message ?? '保存菜单绑定失败，请重试',
+          'error'
+        );
+        return;
+      }
+
       saved = true;
     } catch (error) {
       console.error('保存菜单绑定失败', error);
@@ -265,7 +275,7 @@ export function initRolePage(page) {
     if (saved) {
       $.messager.show({
         title: '提示',
-        msg: result?.message ?? '保存成功',
+        msg: result?.Message ?? result?.message ?? '保存成功',
         timeout: 2000
       });
     }

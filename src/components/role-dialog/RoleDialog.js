@@ -53,68 +53,77 @@ export function initRoleDialog(onSaved){
 
 
     //点击保存按钮的逻辑
-    async function save(){
-        if(saving){
-            return;
-        }
-
-        //获取字段
-        const title = titleBox.textbox('getValue').trim();
-        const disabled = disabledBox.combobox('getValue');
-        const describe = describeBox.textbox('getValue');
-
-        //前端判空
-        if(title === ''){
-            $.messager.alert('提示','请输入角色名称','warning');
-            return;
-        }
-
-        if(disabled !== '1' && disabled !== '0' ){
-            $.messager.alert('提示','请选择角色状态','warning');
-            return;
-        }
-
-
-        //保存逻辑
-        saving = true;
-        saveBtn.linkbutton('disable');
-        let result = null;
-        let saved = false;
-        try{
-            const request = {
-                RoleId : mode=== 'edit' ? currentRoleId :undefined,
-                RoleTitle: title,
-                RoleDescribe: describe,
-                ROleDisabled: disabled,
-                Sign: mode === 'edit' ? 0:1
-
-            }
-
-            //字段重复的判断逻辑交给后端
-            result = await saveRole(request);
-            saved = true;
-        }catch(error){
-         console.error('保存角色失败', error);
-         $.messager.alert('提示', getErrorMessage(error, '保存失败，请重试'), 'error');
-        }finally{
-         saving = false;
-         saveBtn.linkbutton('enable');
-        }
-
-        if(!saved){
-            return;
-        }
-
-        dialog.dialog('close');
-        $.messager.show({
+    async function save() {
+      if (saving) {
+          return;
+      }
+  
+      const title = titleBox.textbox('getValue').trim();
+      const disabled = disabledBox.combobox('getValue');
+      const describe = describeBox.textbox('getValue');
+  
+      if (title === '') {
+          $.messager.alert('提示', '请输入角色名称', 'warning');
+          return;
+      }
+  
+      if (disabled !== '1' && disabled !== '0') {
+          $.messager.alert('提示', '请选择角色状态', 'warning');
+          return;
+      }
+  
+      saving = true;
+      saveBtn.linkbutton('disable');
+  
+      let result = null;
+      let saved = false;
+  
+      try {
+          const request = {
+              RoleId: mode === 'edit' ? currentRoleId : undefined,
+              RoleTitle: title,
+              RoleDescribe: describe,
+              RoleDisabled: disabled,
+              Sign: mode === 'edit' ? 0 : 1
+          };
+  
+          result = await saveRole(request);
+  
+          // 后端返回 HTTP 200，但业务失败时 Success 为 false
+          if (result?.Success !== true) {
+              $.messager.alert(
+                  '提示',
+                  result?.Message ?? result?.message ?? '保存失败，请重试',
+                  'warning'
+              );
+              return;
+          }
+  
+          saved = true;
+      } catch (error) {
+          console.error('保存角色失败', error);
+          $.messager.alert('提示', getErrorMessage(error, '保存失败，请重试'), 'error');
+      } finally {
+          saving = false;
+          saveBtn.linkbutton('enable');
+      }
+  
+      if (!saved) {
+          return;
+      }
+  
+      dialog.dialog('close');
+  
+      $.messager.show({
           title: '提示',
-          msg: result?.message ?? (mode === 'add' ? '新增成功' : '修改成功'),
+          msg: result?.Message ?? result?.message ?? (mode === 'add' ? '新增成功' : '修改成功'),
           timeout: 2000
-        });
-        if (typeof onSaved === 'function') {
-        onSaved(mode);
-        }
-    }
+      });
+  
+      if (typeof onSaved === 'function') {
+          onSaved(mode);
+      }
+  }
 
 
     saveBtn.on('click',save);

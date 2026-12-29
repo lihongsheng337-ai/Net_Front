@@ -120,9 +120,19 @@ export function initMenuPage(page){
         deleteBtn.linkbutton('disable');
       try{
         const result = await deleteMenu(selected.MenuId);
+
+        if (result?.Success !== true) {
+          $.messager.alert(
+            '提示',
+            result?.Message ?? result?.message ?? '删除失败，请重试',
+            'warning'
+          );
+          return;
+        }
+
         $.messager.show({
           title: '提示',
-          msg: result?.message ?? '删除成功',
+          msg: result?.Message ?? result?.message ?? '删除成功',
           timeout: 2000
         });
         //刷新列表并且停留在当前页

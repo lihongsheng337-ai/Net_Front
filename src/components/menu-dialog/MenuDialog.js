@@ -1,4 +1,4 @@
-import { getMenuDetail,getMuneTree, saveMenu } from "../../api/menu.js";
+import { getMenuDetail, saveMenu } from "../../api/menu.js";
 import dialogHtml from './MenuDialog.html?raw';
 
 
@@ -88,27 +88,6 @@ export function initMenuDialog(onSaved){
     let saved = false;
 
     try{
-      const menus = (await getMuneTree()) || [];
-      const duplicated = menus.some(function (menu){
-        //mode默认为add
-        const isCurrent = mode === 'edit' &&normalizeId(menu.MenuId) === normalizeId(currentMenuId);
-        if(isCurrent)
-        {
-          return false;
-        }
-
-        // 判断当前遍历到的这个菜单名称
-        // 和我本次修改的菜单名称是否一致,
-        return String(menu.MenuTitle ?? '').trim().toLowerCase() 
-        === title.toLowerCase();
-      });
-      
-
-      if(duplicated){
-        $.messager.alert('提示', '菜单名称已存在请换一个名称', 'warning');
-        return;
-      }
-
       const request = {
         //新增时,为空,让后端生成menuid
         MenuId: mode === 'edit' ? currentMenuId : undefined,
@@ -124,6 +103,16 @@ export function initMenuDialog(onSaved){
       
       //调用后端的保存方法
       result = await saveMenu(request);
+
+      if (result?.Success !== true) {
+        $.messager.alert(
+          '提示',
+          result?.Message ?? result?.message ?? '保存失败，请重试',
+          'warning'
+        );
+        return;
+      }
+
       saved =true;
     }catch(error){
       console.error('保存菜单失败', error);
@@ -142,7 +131,7 @@ export function initMenuDialog(onSaved){
 
     $.messager.show({
       title: '提示',
-      msg: result?.message ?? (mode === 'add' ? '新增成功' : '修改成功'),
+      msg: result?.Message ?? result?.message ?? (mode === 'add' ? '新增成功' : '修改成功'),
       timeout: 2000
     });
       if(typeof onSaved === 'function'){
