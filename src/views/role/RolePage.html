@@ -1,0 +1,26 @@
+<div class="role-layout">
+  <section class="role-list-panel">
+    <div class="toolbar">
+      <button type="button" id="addBtn" class="easyui-linkbutton"
+              data-options="iconCls:'icon-add'">新增</button>
+      <button type="button" id="editBtn" class="easyui-linkbutton"
+              data-options="iconCls:'icon-edit'">修改</button>
+      <button type="button" id="deleteBtn" class="easyui-linkbutton"
+              data-options="iconCls:'icon-remove'">删除</button>
+      <button type="button" id="bindMenuBtn" class="easyui-linkbutton"
+              data-options="iconCls:'icon-ok',disabled:true">绑定菜单</button>
+    </div>
+
+    <div class="list-area">
+      <table id="roleGrid"></table>
+    </div>
+  </section>
+
+  <section class="role-menu-panel">
+    <h2>菜单选择</h2>
+    <div class="role-menu-content">
+      <p id="roleMenuStatus" role="status"></p>
+      <ul id="roleMenuTree" class="ztree"></ul>
+    </div>
+  </section>
+</div>

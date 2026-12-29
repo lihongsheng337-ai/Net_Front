@@ -1,0 +1,53 @@
+#rolePage {
+  max-width: 920px;
+  margin: 16px;
+  border: 1px solid #999;
+}
+
+#rolePage .toolbar {
+  padding: 8px 12px;
+  border-bottom: 1px solid #999;
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+#rolePage .list-area {
+  min-height: 280px;
+  padding: 8px 12px;
+}
+
+#rolePage .role-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  min-height: 500px;
+}
+
+#rolePage .role-menu-panel {
+  border-left: 1px solid #999;
+}
+
+#rolePage .role-panel-title {
+  margin: 0;
+  padding: 6px 8px;
+  border-bottom: 1px solid #999;
+  background-color: #ccc;
+  color: #222;
+  font-size: 14px;
+  font-weight: bold;
+}
+
+#rolePage .role-menu-content {
+  padding: 8px 12px;
+}
+
+@media (max-width: 980px) {
+  #rolePage .role-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  #rolePage .role-menu-panel {
+    border-left: 0;
+    border-top: 1px solid #999;
+  }
+}

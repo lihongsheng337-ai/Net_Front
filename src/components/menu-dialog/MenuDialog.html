@@ -1,0 +1,35 @@
+<div id="menuDialog">
+  <form style="padding: 12px">
+    <p>
+      <label>菜单标题 <input name="MenuTitle" type="text" required></label>
+    </p>
+    <p>
+      <label>上级菜单 <select name="MenuFatherId"></select></label>
+    </p>
+    <p>
+      <label>菜单类型
+        <select name="MenuType">
+          <option value="1">菜单</option>
+          <option value="0">按钮</option>
+        </select>
+      </label>
+    </p>
+    <p>
+      <label>功能路径 <input name="MenuUrl" type="text"></label>
+    </p>
+    <p>
+      <label>状态
+        <select name="MenuDisabled">
+          <option value="0">启用</option>
+          <option value="1">禁用</option>
+        </select>
+      </label>
+    </p>
+    <p>
+      <label>菜单描述 <textarea name="MenuDescribe" rows="3"></textarea></label>
+    </p>
+    <div class="menu-toolbar" style="justify-content: flex-end">
+      <button type="submit">保存</button>
+    </div>
+  </form>
+</div>

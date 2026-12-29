@@ -1,0 +1,15 @@
+.role-add-actions {
+  display: flex;
+  justify-content: flex-end;
+  padding: 12px 10px 8px;
+}
+
+#addRoleSaveBtn {
+  min-width: 104px;
+  padding: 8px 16px;
+  border: 0;
+  border-radius: 5px;
+  background-color: #087da6;
+  color: #fff;
+  cursor: pointer;
+}

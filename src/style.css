@@ -285,33 +285,9 @@ code {
   }
 }
 
-#app {
-  max-width: 920px;
-  margin: 16px;
-  border: 1px solid #999;
-}
-.toolbar {
-  padding: 8px 12px;
-  border-bottom: 1px solid #999;
-  display: flex; /*横向排成一行*/
-  gap: 12px;
-}
-.list-area {
-  min-height: 280px;
-  padding: 8px 12px;
-}
-
 .page-layout {
   display: flex;
   min-height: 100vh;
-}
-  
-.page-sidebar {
-  flex: 0 0 240px;
-  box-sizing: border-box;
-  padding: 20px 12px;
-  background: #f2f2f2;
-  border-right: 1px solid #999;
 }
 
 .page-content {
